@@ -1,0 +1,265 @@
+<div class="container mt-4">
+  <!-- Wrap everything to export -->
+  <div id="exportArea">
+    <!-- Dashboard Title -->
+    <div class="text-center mb-4 hover-effect-container">
+      <h2 class="fw-bold text-danger title-gradient">
+        <span>📊 Student Dashboard</span>
+      </h2>
+    </div>
+
+    <!-- Stats Cards -->
+    <div class="row text-center mb-5">
+      <div class="col-md-4 mb-3">
+        <div class="card dashboard-card text-white compact-card" style="background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);">
+          <h5>Total Students</h5>
+          <h3>{{ totalStudents }}</h3>
+        </div>
+      </div>
+      <div class="col-md-4 mb-3">
+        <div class="card dashboard-card text-white compact-card" style="background: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%);">
+          <h5>Courses</h5>
+          <h3>{{ totalCourses }}</h3>
+        </div>
+      </div>
+      <div class="col-md-4 mb-3">
+        <div class="card dashboard-card text-dark compact-card" style="background: linear-gradient(135deg, #fddb92 0%, #d1fdff 100%);">
+          <h5>Active Semesters</h5>
+          <h3>{{ totalSemesters }}</h3>
+        </div>
+      </div>
+    </div>
+
+    <hr />
+
+    <!-- Student Profiles -->
+    <h4 class="mb-3 fw-semibold text-primary">👨‍🎓 All Student Profiles</h4>
+    <div *ngFor="let student of students" class="card mb-4 shadow rounded-4 overflow-hidden hover-effect border-0">
+      <div class="row g-0">
+        <!-- Profile Image -->
+        <div class="col-md-3 text-center bg-light p-3 d-flex flex-column justify-content-center align-items-center profile-section">
+          <img *ngIf="student.profileImage; else defaultImg" [src]="student.profileImage" alt="Profile" class="rounded-circle mb-2 profile-border" width="100" height="100" />
+          <ng-template #defaultImg>
+            <img src="assets/default-profile.png" alt="Default Profile" class="rounded-circle mb-2 profile-border" width="100" height="100" />
+          </ng-template>
+          <span class="badge bg-gradient-to-r from-blue-500 to-indigo-400 text-white px-3 py-1">{{ student.courseName }}</span>
+          <p class="mt-2 mb-0 text-muted small">Average Grade: <strong>{{ getAverageGrade(student.courseName) }}</strong></p>
+        </div>
+
+        <!-- Student Details -->
+        <div class="col-md-7 p-4 bg-white">
+          <h5 class="fw-bold text-dark">{{ student.name }}</h5>
+          <p class="mb-1">📧 {{ student.email }}</p>
+          <p class="mb-1">📞 {{ student.contactNumber }}</p>
+          <p class="mb-1">🎓 Semester: {{ student.currentSemester }}</p>
+          <p class="mb-1">💰 Fees: ₹{{ student.courseFees }}</p>
+          <p class="text-muted small">Tenure: {{ student.courseTenure }}</p>
+          <p *ngIf="student.grade" class="text-success fw-semibold">🏆 Grade: {{ student.grade }}</p>
+        </div>
+
+        <!-- Actions -->
+        <div class="col-md-2 d-flex flex-column justify-content-center align-items-center bg-gradient-to-b from-gray-50 to-gray-100">
+          <button class="btn btn-sm btn-outline-danger mb-2" (click)="deleteStudent(student.id)">Delete</button>
+          <button class="btn btn-sm btn-outline-primary">Edit</button>
+        </div>
+      </div>
+    </div>
+
+    <hr />
+
+    <!-- Add Student Button -->
+    <div class="text-center my-4">
+      <button class="btn btn-success shadow-lg" (click)="openAddStudentModal()">➕ Add New Student</button>
+    </div>
+  </div>
+
+  <!-- Export Buttons -->
+  <div class="text-center mt-4">
+    <button class="btn btn-outline-success me-2" (click)="exportExcel()">📥 Export to Excel</button>
+    <button class="btn btn-outline-danger" (click)="exportPDF()">📄 Export to PDF</button>
+  </div>
+</div>
+
+<!-- Add Student Modal -->
+<div class="modal fade" id="addStudentModal" tabindex="-1" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content border-0 shadow-lg">
+      <div class="modal-header bg-gradient-to-r from-green-400 to-blue-500 text-white">
+        <h5 class="modal-title fw-semibold">➕ Add New Student</h5>
+        <button type="button" class="btn-close text-white" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <div class="modal-body p-4">
+        <form #studentForm="ngForm" (ngSubmit)="onAddStudent(studentForm, profileImageInput)">
+          <div class="mb-3">
+            <input type="text" name="name" class="form-control" placeholder="Name" ngModel required />
+          </div>
+          <div class="mb-3">
+            <input type="number" name="age" class="form-control" placeholder="Age" ngModel required />
+          </div>
+          <div class="mb-3">
+            <input type="email" name="email" class="form-control" placeholder="Email" ngModel required />
+          </div>
+          <div class="mb-3">
+            <input type="text" name="contact" class="form-control" placeholder="Contact Number" ngModel required />
+          </div>
+          <div class="mb-3">
+            <input type="text" name="courseName" class="form-control" placeholder="Course Name" ngModel required />
+          </div>
+          <div class="mb-3">
+            <input type="number" name="courseFees" class="form-control" placeholder="Course Fees" ngModel required />
+          </div>
+          <div class="mb-3">
+            <input type="text" name="courseTenure" class="form-control" placeholder="Course Tenure" ngModel required />
+          </div>
+          <div class="mb-3">
+            <input type="number" name="currentSemester" class="form-control" placeholder="Current Semester" ngModel required />
+          </div>
+          <div class="mb-3">
+            <input type="text" name="grade" class="form-control" placeholder="Grade (Optional)" ngModel />
+          </div>
+          <div class="mb-3">
+            <label for="profileImage" class="form-label fw-semibold">Profile Image</label>
+            <input type="file" id="profileImage" class="form-control" #profileImageInput accept="image/*" (change)="previewImage($event)" />
+          </div>
+
+          <!-- Preview -->
+          <div class="text-center mb-3">
+            <img *ngIf="previewImg" [src]="previewImg" class="rounded-circle border border-3 border-light shadow-sm" width="100" height="100" />
+          </div>
+
+          <button type="submit" class="btn btn-success w-100 py-2">Add Student</button>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Footer -->
+<footer class="bg-light text-dark pt-5 pb-3 mt-5 shadow-sm footer-gradient">
+  <div class="container">
+    <div class="row">
+      <!-- Brand -->
+      <div class="col-md-4 mb-4">
+        <h4 class="fw-bold mb-2">
+          🎓 <span class="text-warning">Edu</span><span class="text-primary">Flow</span>
+        </h4>
+        <p class="text-muted small">
+          Smart Student Management System for easy tracking, managing, and analyzing student records.
+        </p>
+      </div>
+
+      <!-- Quick Links -->
+      <div class="col-md-4 mb-4">
+        <h5 class="fw-bold mb-3">Quick Links</h5>
+        <ul class="list-unstyled">
+          <li><a routerLink="/" class="text-decoration-none text-dark">🏠 Home</a></li>
+          <li><a routerLink="/students" class="text-decoration-none text-dark">📋 Students</a></li>
+          <li><a routerLink="/dashboard" class="text-decoration-none text-dark">📊 Dashboard</a></li>
+          <li><a routerLink="/about" class="text-decoration-none text-dark">ℹ️ About</a></li>
+          <li><a routerLink="/contact" class="text-decoration-none text-dark">📞 Contact</a></li>
+        </ul>
+      </div>
+
+      <!-- Social -->
+      <div class="col-md-4 mb-4">
+        <h5 class="fw-bold mb-3">Connect With Us</h5>
+        <div class="d-flex gap-3">
+          <a href="https://github.com/Attrivishal" target="_blank" class="text-dark fs-4"><i class="bi bi-github"></i></a>
+          <a href="https://www.linkedin.com/in/vishalattri/" target="_blank" class="text-primary fs-4"><i class="bi bi-linkedin"></i></a>
+          <a href="https://yourwebsite.com" target="_blank" class="text-success fs-4"><i class="bi bi-globe2"></i></a>
+        </div>
+      </div>
+    </div>
+
+    <hr />
+    <div class="text-center small text-muted">
+      &copy; 2025 <span class="fw-bold">EduFlow</span>. All rights reserved.
+    </div>
+  </div>
+</footer>
+
+<!-- 🌈 Modern Gradient & Effects -->
+<style>
+  body {
+    background: linear-gradient(135deg, #f8fbff, #e3ecff);
+    font-family: 'Poppins', sans-serif;
+    color: #333;
+  }
+
+  .title-gradient {
+    background: linear-gradient(90deg, #ff416c, #ff4b2b);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+
+  .dashboard-card {
+    border: none;
+    border-radius: 1rem;
+    padding: 25px;
+    transition: all 0.3s ease;
+    color: #fff;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.12);
+  }
+
+  .dashboard-card:hover {
+    transform: translateY(-5px);
+    filter: brightness(1.1);
+  }
+
+  .hover-effect {
+    background: rgba(255, 255, 255, 0.85);
+    backdrop-filter: blur(12px);
+    transition: all 0.3s ease;
+  }
+
+  .hover-effect:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.15);
+  }
+
+  .profile-section {
+    border-right: 2px solid #f2f5fa;
+  }
+
+  .profile-border {
+    border: 3px solid #dfe9ff;
+  }
+
+  .btn-outline-danger:hover {
+    background: linear-gradient(90deg, #ff416c, #ff4b2b);
+    color: #fff;
+    border: none;
+  }
+
+  .btn-outline-primary:hover {
+    background: linear-gradient(90deg, #2193b0, #6dd5ed);
+    color: #fff;
+    border: none;
+  }
+
+  .btn-success {
+    background: linear-gradient(90deg, #00b09b, #96c93d);
+    border: none;
+    border-radius: 8px;
+    font-weight: 600;
+  }
+
+  .footer-gradient {
+    background: linear-gradient(180deg, #ffffff 0%, #f4f7fa 100%);
+  }
+
+  footer a.text-dark:hover {
+    color: #007bff !important;
+  }
+
+  @media (max-width: 768px) {
+    .dashboard-card {
+      margin-bottom: 15px;
+    }
+    .card .col-md-3,
+    .card .col-md-7,
+    .card .col-md-2 {
+      text-align: center;
+    }
+  }
+</style>

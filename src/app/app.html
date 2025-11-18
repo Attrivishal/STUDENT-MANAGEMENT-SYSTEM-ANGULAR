@@ -1,0 +1,90 @@
+<ng-container *ngIf="!isLoginRoute()">
+  <!-- Navbar -->
+  <nav
+    class="navbar navbar-expand-lg navbar-light bg-white shadow-sm px-4 sticky-top"
+  >
+    <div class="container">
+      <!-- Brand -->
+      <a class="navbar-brand fw-bold fs-3 d-flex align-items-center gap-2" routerLink="/">
+        <span style="font-size: 1.8rem; color:#2196f3;">🌊</span>
+        <span>
+          <span style="color:#ff9800;">Edu</span>
+          <span style="background: linear-gradient(90deg, #2196f3, #00c6ff); -webkit-background-clip: text; -webkit-text-fill-color: transparent; font-weight: 700;">Flow</span>
+        </span>
+      </a>
+      <!-- Toggler -->
+      <button
+        class="navbar-toggler"
+        type="button"
+        data-bs-toggle="collapse"
+        data-bs-target="#navbarNav"
+        aria-controls="navbarNav"
+        aria-expanded="false"
+        aria-label="Toggle navigation"
+      >
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <!-- Collapsible Content -->
+      <div class="collapse navbar-collapse" id="navbarNav">
+        <ul class="navbar-nav mx-auto fw-semibold">
+        <li class="nav-item mx-2">
+          <a routerLink="/home" class="nav-link nav-hover">Home</a>
+        </li>
+        <li class="nav-item mx-2">
+          <a routerLink="/students" class="nav-link nav-hover">Students</a>
+        </li>
+        <li class="nav-item mx-2">
+          <a routerLink="/dashboard" class="nav-link nav-hover">Dashboard</a>
+        </li>
+        <li class="nav-item mx-2">
+          <a routerLink="/about" class="nav-link nav-hover">About</a>
+        </li>
+      </ul>
+
+    
+
+    </div>
+  </div>
+  </nav>
+</ng-container>
+
+
+<!-- Router outlet -->
+<div [ngClass]="{'container mt-4': !isLoginRoute(), '': isLoginRoute()}">
+  <router-outlet></router-outlet>
+</div>
+
+<!-- Updated CSS for navbar links -->
+<style>
+  .nav-hover {
+    position: relative;
+    display: inline-block;
+    padding: 8px 16px;
+    border-radius: 8px;
+    color: #000;
+    transition: all 0.3s ease;
+  }
+
+  .nav-hover:hover {
+    background-color: #e0f0ff;
+    color: #357abd;
+    transform: translateY(-3px);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  }
+
+  .nav-hover::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: 4px;
+    width: 0;
+    height: 2px;
+    background-color: #357abd;
+    transition: width 0.3s ease-in-out;
+    border-radius: 1px;
+  }
+
+  .nav-hover:hover::after {
+    width: 100%;
+  }
+</style>

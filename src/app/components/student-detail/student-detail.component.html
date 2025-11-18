@@ -1,0 +1,58 @@
+<div *ngIf="student" class="card p-3 mb-2">
+  <h5>{{ student.name }}</h5>
+  <p>Age: {{ student.age }}</p>
+  <p>Course: {{ student.course }}</p>
+  <p>Grade: {{ student.grade }}</p>
+</div>
+<!-- Footer -->
+<footer class="bg-light text-dark pt-5 pb-3 mt-5 shadow-sm">
+  <div class="container">
+    <div class="row">
+      
+      <!-- Brand -->
+      <div class="col-md-4 mb-4">
+        <h4 class="fw-bold">
+          🎓 <span class="text-warning">Edu</span><span class="text-primary">Flow</span>
+        </h4>
+        <p class="text-muted small">
+          Smart Student Management System for easy tracking, managing, and analyzing student records.
+        </p>
+      </div>
+
+      <!-- Quick Links -->
+      <div class="col-md-4 mb-4">
+        <h5 class="fw-bold mb-3">Quick Links</h5>
+        <ul class="list-unstyled">
+          <li><a routerLink="/" class="text-decoration-none text-dark">🏠 Home</a></li>
+          <li><a routerLink="/students" class="text-decoration-none text-dark">📋 Students</a></li>
+          <li><a routerLink="/dashboard" class="text-decoration-none text-dark">📊 Dashboard</a></li>
+          <li><a routerLink="/about" class="text-decoration-none text-dark">ℹ️ About</a></li>
+          <li><a routerLink="/contact" class="text-decoration-none text-dark">📞 Contact</a></li>
+        </ul>
+      </div>
+
+      <!-- Social -->
+      <div class="col-md-4 mb-4">
+        <h5 class="fw-bold mb-3">Connect With Us</h5>
+        <div class="d-flex gap-3">
+          <a href="https://github.com/Attrivishal" target="_blank" class="text-dark fs-4">
+            <i class="bi bi-github"></i>
+          </a>
+          <a href="https://www.linkedin.com/in/vishalattri/" target="_blank" class="text-primary fs-4">
+            <i class="bi bi-linkedin"></i>
+          </a>
+          <a href="https://yourwebsite.com" target="_blank" class="text-success fs-4">
+            <i class="bi bi-globe2"></i>
+          </a>
+        </div>
+      </div>
+
+    </div>
+
+    <hr />
+    <!-- Bottom text -->
+    <div class="text-center small text-muted">
+      &copy; 2025 <span class="fw-bold">EduFlow</span>. All rights reserved.
+    </div>
+  </div>
+</footer>

@@ -1,0 +1,238 @@
+<div class="login-container">
+  <div class="login-card animate">
+    <div class="logo">
+      <svg width="36" height="36" viewBox="0 0 24 24" fill="#2563eb">
+        <path d="M12 2L1 7l11 5 9-4.09V17h2V7L12 2zM3 9.27l9 4.09 7-3.18V10l-7 3.18L3 9.27z"></path>
+      </svg>
+      <h1>Student<br><span>Management System</span></h1>
+    </div>
+
+    <h2>Welcome Back 👋</h2>
+    <p class="subtitle">Please sign in to continue</p>
+
+    <form #loginForm="ngForm" (ngSubmit)="onLogin()" autocomplete="off">
+      <div class="input-group">
+        <label for="username">Username</label>
+        <div class="options">
+        <input type="text" id="username" name="username" required [(ng**Model)]="username" />
+      </div>
+<!-- [Take dynamic value in this by using one way binding ] -->
+      <div class="input-group password-group">
+        <label for="password">Password</label>
+        <input [type]="showPassword ? 'text' : 'password'" id="password" name="password" required [(ngModel)]="password" />
+        <span class="toggle" (click)="showPassword = !showPassword">
+          <i class="material-icons">{{ showPassword ? 'visibility_off' : 'visibility' }}</i>
+          
+        </span>
+      </div>
+
+        <!-- <label><input type="checkbox" /> Remember me</label> -->
+        <!-- <a href="#">Forgot password?</a> -->
+      </div>
+
+      <button type="submit" [disabled]="!loginForm.valid">Login</button>
+
+      <div *ngIf="loginError" class="error">{{ loginError }}</div>
+    </form>
+
+    <p class="footer">Don't have an account? <a href="#">Sign up</a></p>
+  </div>
+</div>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap');
+@import url('https://fonts.googleapis.com/icon?family=Material+Icons');
+
+body, html {
+  height: 100%;
+  margin: 0;
+  font-family: 'Inter', sans-serif;
+  background: linear-gradient(135deg, #1e3a8a, #2563eb, #60a5fa);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background-size: 400% 400%;
+  animation: gradientBG 10s ease infinite;
+}
+
+@keyframes gradientBG {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+.login-container {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.login-card {
+  background: rgba(255, 255, 255, 0.85);
+  backdrop-filter: blur(12px);
+  padding: 2.5rem;
+  width: 380px;
+  border-radius: 16px;
+  box-shadow: 0 8px 32px rgba(0,0,0,0.15);
+  text-align: left;
+  transition: transform 0.3s ease;
+}
+
+.login-card:hover {
+  transform: translateY(-5px);
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 1.5rem;
+}
+
+.logo h1 {
+  font-size: 1.2rem;
+  color: #1E3A8A;
+  margin: 0;
+  line-height: 1.2;
+  font-weight: 700;
+}
+
+.logo span {
+  font-weight: 500;
+  color: #2563eb;
+}
+
+h2 {
+  font-size: 1.7rem;
+  color: #111827;
+  margin-bottom: 0.3rem;
+}
+
+.subtitle {
+  color: #6b7280;
+  font-size: 0.95rem;
+  margin-bottom: 1.8rem;
+}
+
+.input-group {
+  display: flex;
+  flex-direction: column;
+  margin-bottom: 1.2rem;
+}
+
+label {
+  font-weight: 500;
+  color: #374151;
+  font-size: 0.9rem;
+  margin-bottom: 0.4rem;
+}
+
+input {
+  padding: 0.75rem;
+  border: 1px solid #d1d5db;
+  border-radius: 8px;
+  font-size: 1rem;
+  color: #111827;
+  outline: none;
+  transition: 0.3s;
+}
+
+input:focus {
+  border-color: #2563eb;
+  box-shadow: 0 0 0 3px rgba(37,99,235,0.15);
+}
+
+.password-group {
+  position: relative;
+}
+
+.toggle {
+  position: absolute;
+  right: 10px;
+  top: 37px;
+  color: #6b7280;
+  cursor: pointer;
+}
+
+.options {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.9rem;
+  margin-bottom: 1.5rem;
+  color: #374151;
+}
+
+.options a {
+  color: #2563eb;
+  text-decoration: none;
+  font-weight: 500;
+}
+
+.options a:hover {
+  text-decoration: underline;
+}
+
+button {
+  width: 100%;
+  background-color: #2563eb;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  padding: 0.9rem;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+button:hover {
+  background-color: #1d4ed8;
+  transform: translateY(-2px);
+}
+
+.footer {
+  text-align: center;
+  margin-top: 1.5rem;
+  font-size: 0.9rem;
+  color: #374151;
+}
+
+.footer a {
+  color: #2563eb;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.footer a:hover {
+  text-decoration: underline;
+}
+
+.error {
+  color: #dc2626;
+  margin-top: 0.8rem;
+  text-align: center;
+  font-weight: 500;
+}
+
+.animate {
+  animation: fadeIn 1s ease-in-out;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Responsive */
+@media (max-width: 480px) {
+  .login-card {
+    width: 90%;
+    padding: 2rem;
+  }
+  h2 {
+    font-size: 1.5rem;
+  }
+}
+</style>

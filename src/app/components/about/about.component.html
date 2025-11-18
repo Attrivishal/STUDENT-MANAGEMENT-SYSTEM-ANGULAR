@@ -1,0 +1,183 @@
+<div class="container my-5">
+  <h2 class="text-center fw-bold mb-5 text-primary">📌 About This Project</h2>
+
+  <div class="row g-4">
+    <!-- Project Objectives -->
+    <div class="col-md-6">
+      <div class="card shadow-lg rounded-4 p-4 about-card h-100">
+        <h4 class="text-primary mb-3">🎯 Project Objectives</h4>
+        <p class="text-secondary">
+          The main objective of this project is to practice Angular fundamentals
+          such as components, services, routing, and data binding. It is designed
+          to help beginners understand how a real-world CRUD application works.
+        </p>
+      </div>
+    </div>
+
+    <!-- Key Features -->
+    <div class="col-md-6">
+      <div class="card shadow-lg rounded-4 p-4 about-card h-100">
+        <h4 class="text-success mb-3">✨ Key Features</h4>
+        <ul class="list-unstyled text-secondary">
+          <li>✅ Add new students with name, age, and course details</li>
+          <li>✏️ Update existing student information</li>
+          <li>❌ Delete students from the list</li>
+          <li>🔍 Search and filter students easily</li>
+          <li>💾 Data persistence using <strong>LocalStorage</strong></li>
+          <li>🎨 User-friendly interface styled with Bootstrap</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- How It Works -->
+    <div class="col-md-6">
+      <div class="card shadow-lg rounded-4 p-4 about-card h-100">
+        <h4 class="text-info mb-3">⚙️ How It Works</h4>
+        <ol class="text-secondary">
+          <li>Fill in student details using the form.</li>
+          <li>Student data is stored in browser <strong>LocalStorage</strong>.</li>
+          <li>Students can be viewed, searched, and filtered in the list.</li>
+          <li>Existing students can be updated or deleted.</li>
+        </ol>
+      </div>
+    </div>
+
+    <!-- Project Structure -->
+    <div class="col-md-6">
+      <div class="card shadow-lg rounded-4 p-4 about-card h-100">
+        <h4 class="text-warning mb-3">📂 Project Structure</h4>
+        <ul class="text-secondary">
+          <li><strong>Dashboard:</strong> Quick overview</li>
+          <li><strong>Student List:</strong> Displays all students</li>
+          <li><strong>Student Form:</strong> Add or edit students</li>
+          <li><strong>Student Detail:</strong> View complete details</li>
+          <li><strong>Student Service:</strong> Manages data storage</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Future Improvements -->
+    <div class="col-md-6">
+      <div class="card shadow-lg rounded-4 p-4 about-card h-100">
+        <h4 class="text-danger mb-3">🚀 Future Improvements</h4>
+        <ul class="text-secondary">
+          <li>📊 Add charts to visualize student data</li>
+          <li>🔐 Implement login & authentication</li>
+          <li>☁️ Connect with a real database (Firebase/MySQL)</li>
+          <li>📤 Export student list as PDF/Excel</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Tech Stack -->
+    <div class="col-md-6">
+      <div class="card shadow-lg rounded-4 p-4 about-card h-100">
+        <h4 class="text-primary mb-3">👨‍💻 Tech Stack</h4>
+        <p class="text-secondary">
+          <strong>Frontend:</strong> Angular, TypeScript, Bootstrap <br />
+          <strong>Storage:</strong> LocalStorage (Browser-based)
+        </p>
+      </div>
+    </div>
+
+    <!-- Author Section -->
+    <div class="col-12">
+      <div class="card shadow-lg rounded-4 p-4 about-card">
+        <h4 class="text-success mb-3">🙋 About the Author</h4>
+        <p class="text-secondary">
+          This project was developed by <strong>Vishal Attri</strong>, a BCA student,
+          as part of learning Angular and software development concepts.
+        </p>
+        <ul>
+          <li><a href="https://github.com/Attrivishal" target="_blank">🌐 GitHub</a></li>
+          <li><a href="https://www.linkedin.com/in/vishalattri/" target="_blank">💼 LinkedIn</a></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- Back Button -->
+  <div class="text-center mt-5">
+    <a routerLink="/" class="btn btn-outline-primary rounded-pill px-4">
+      ⬅ Back to Home
+    </a>
+  </div>
+</div>
+
+<!-- Footer -->
+<!-- <footer class="mt-5 py-4 text-center bg-light">
+  <div class="container">
+    <div class="d-flex justify-content-center gap-3 mb-3">
+      <a href="https://github.com/Attrivishal" target="_blank" class="text-muted"><i class="bi bi-github fs-5"></i></a>
+      <a href="https://www.linkedin.com/in/vishalattri/" target="_blank" class="text-muted"><i class="bi bi-linkedin fs-5"></i></a>
+      <a href="https://yourwebsite.com" target="_blank" class="text-muted"><i class="bi bi-globe fs-5"></i></a>
+    </div>
+    <div class="small text-muted">
+      &copy; 2025 <span class="fw-bold">Student Management System</span>. All rights reserved.
+    </div>
+  </div>
+</footer> -->
+<!-- Footer -->
+<footer class="bg-light text-dark pt-5 pb-3 mt-5 shadow-sm">
+  <div class="container">
+    <div class="row">
+      
+      <!-- Brand -->
+      <div class="col-md-4 mb-4">
+        <h4 class="fw-bold">
+          🎓 <span class="text-warning">Edu</span><span class="text-primary">Flow</span>
+        </h4>
+        <p class="text-muted small">
+          Smart Student Management System for easy tracking, managing, and analyzing student records.
+        </p>
+      </div>
+
+      <!-- Quick Links -->
+      <div class="col-md-4 mb-4">
+        <h5 class="fw-bold mb-3">Quick Links</h5>
+        <ul class="list-unstyled">
+          <li><a routerLink="/" class="text-decoration-none text-dark">🏠 Home</a></li>
+          <li><a routerLink="/students" class="text-decoration-none text-dark">📋 Students</a></li>
+          <li><a routerLink="/dashboard" class="text-decoration-none text-dark">📊 Dashboard</a></li>
+          <li><a routerLink="/about" class="text-decoration-none text-dark">ℹ️ About</a></li>
+          <li><a routerLink="/contact" class="text-decoration-none text-dark">📞 Contact</a></li>
+        </ul>
+      </div>
+
+      <!-- Social -->
+      <div class="col-md-4 mb-4">
+        <h5 class="fw-bold mb-3">Connect With Us</h5>
+        <div class="d-flex gap-3">
+          <a href="https://github.com/Attrivishal" target="_blank" class="text-dark fs-4">
+            <i class="bi bi-github"></i>
+          </a>
+          <a href="https://www.linkedin.com/in/vishalattri/" target="_blank" class="text-primary fs-4">
+            <i class="bi bi-linkedin"></i>
+          </a>
+          <a href="https://yourwebsite.com" target="_blank" class="text-success fs-4">
+            <i class="bi bi-globe2"></i>
+          </a>
+        </div>
+      </div>
+
+    </div>
+
+    <hr />
+    <!-- Bottom text -->
+    <div class="text-center small text-muted">
+      &copy; 2025 <span class="fw-bold">EduFlow</span>. All rights reserved.
+    </div>
+  </div>
+</footer>
+
+
+<!-- Hover Effect CSS -->
+<style>
+  .about-card {
+    transition: all 0.3s ease;
+  }
+  .about-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+  }
+</style>
